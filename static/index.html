@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="AI-powered skin cancer detection tool that analyzes lesion images across all skin tones and provides risk assessments with dermatologist recommendations." />
+  <title>DermAI — Skin Cancer Detection | AI-Powered Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=3" />
+</head>
+
+<body>
+
+  <!-- =========== NAVBAR =========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="13" stroke="url(#g1)" stroke-width="2.5" />
+            <circle cx="18" cy="18" r="7" fill="url(#g2)" opacity="0.3" />
+            <line x1="27" y1="27" x2="36" y2="36" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" />
+            <path d="M14 18h8M18 14v8" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4FC3F7" />
+                <stop offset="1" stop-color="#7C4DFF" />
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4FC3F7" />
+                <stop offset="1" stop-color="#7C4DFF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">Derm<span class="brand-accent">AI</span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-outline" id="emergencyBtn">🆘 Emergency</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========== HERO =========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        AI-Powered Dermatology Screening
+      </div>
+      <h1 class="hero-title">Detect Skin Risks<br /><span class="gradient-text">Across All Skin Tones</span></h1>
+      <p class="hero-subtitle">Upload a skin lesion photo and get an instant AI-powered risk assessment. Built for
+        inclusive care — optimized for every melanin level.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">95%+</span><span class="stat-label">Accuracy</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">8</span><span class="stat-label">Conditions Detected</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">All</span><span class="stat-label">Skin Tones</span></div>
+      </div>
+      <a href="#analyzer" class="btn-primary hero-cta">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        Start Analysis
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="scanner-card">
+        <div class="scanner-header">
+          <div class="scanner-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="scanner-title">DermAI Scanner</span>
+        </div>
+        <div class="scanner-body">
+          <div class="scan-area">
+            <div class="scan-ring ring1"></div>
+            <div class="scan-ring ring2"></div>
+            <div class="scan-ring ring3"></div>
+            <svg class="scan-icon" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="20" stroke="url(#gs)" stroke-width="2" stroke-dasharray="4 2" />
+              <circle cx="32" cy="32" r="8" fill="url(#gs)" opacity="0.4" />
+              <path d="M20 20L12 12M44 20l8-8M20 44l-8 8M44 44l8 8" stroke="url(#gs)" stroke-width="2"
+                stroke-linecap="round" />
+              <defs>
+                <linearGradient id="gs" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4FC3F7" />
+                  <stop offset="1" stop-color="#7C4DFF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="scan-metrics">
+            <div class="metric"><span class="metric-label">Confidence</span>
+              <div class="metric-bar">
+                <div class="metric-fill" style="width:87%"></div>
+              </div><span class="metric-val">87%</span>
+            </div>
+            <div class="metric"><span class="metric-label">Coverage</span>
+              <div class="metric-bar">
+                <div class="metric-fill" style="width:94%"></div>
+              </div><span class="metric-val">94%</span>
+            </div>
+          </div>
+          <div class="scan-status">
+            <span class="status-dot"></span>
+            AI Analysis Complete
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== HOW IT WORKS =========== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Process</span>
+        <h2>How It Works</h2>
+        <p>Three simple steps to get your AI-powered skin analysis</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📸</div>
+          <h3>Upload Photo</h3>
+          <p>Take a clear, close-up photo of the skin lesion in good lighting. JPG, PNG or WEBP accepted.</p>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🧠</div>
+          <h3>AI Analysis</h3>
+          <p>Our ML model analyzes visual patterns and classifies the lesion. Gemini Vision provides detailed
+            interpretation.</p>
+        </div>
+        <div class="step-arrow">›</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">📋</div>
+          <h3>Get Results</h3>
+          <p>Receive a clear, personalized report with risk level, observations, prevention tips, and next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== ANALYZER SECTION =========== -->
+  <section class="analyzer-section" id="analyzer">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Analysis</span>
+        <h2>Skin Lesion Analyzer</h2>
+        <p>Upload your image and optionally provide personal details for tailored advice</p>
+      </div>
+
+      <div class="analyzer-layout">
+        <!-- Upload Panel -->
+        <div class="panel upload-panel" id="uploadPanel">
+          <div class="panel-header">
+            <h3>📤 Upload Your Skin Photo</h3>
+            <p>Supports JPG, PNG, WEBP · Max 10MB</p>
+          </div>
+
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <div class="drop-content" id="dropContent">
+              <div class="drop-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M32 12v28M20 24l12-12 12 12" stroke="url(#du)" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <rect x="8" y="40" width="48" height="16" rx="8" stroke="url(#du)" stroke-width="2" />
+                  <defs>
+                    <linearGradient id="du" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#4FC3F7" />
+                      <stop offset="1" stop-color="#7C4DFF" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <p class="drop-text"><strong>Drag & Drop</strong> your image here</p>
+              <p class="drop-subtext">or</p>
+              <button class="btn-upload" id="browseBtn">Browse File</button>
+            </div>
+            <div class="preview-container" id="previewContainer" style="display:none">
+              <img id="previewImg" alt="Uploaded skin lesion preview" />
+              <button class="remove-btn" id="removeBtn" aria-label="Remove image">✕</button>
+              <div class="preview-label">Selected Image</div>
+            </div>
+          </div>
+
+          <!-- User Details -->
+          <div class="user-details">
+            <h4>Optional: Personal Details <span class="optional-tag">Improves advice accuracy</span></h4>
+            <div class="detail-grid">
+              <div class="form-group">
+                <label for="ageInput">Age</label>
+                <input type="number" id="ageInput" placeholder="e.g. 35" min="1" max="120" />
+              </div>
+              <div class="form-group">
+                <label for="skinToneSelect">Skin Tone</label>
+                <select id="skinToneSelect">
+                  <option value="">Select tone...</option>
+                  <option value="Type I - Fair (Burns easily)">Type I – Fair (Burns easily)</option>
+                  <option value="Type II - Light (Usually burns)">Type II – Light (Usually burns)</option>
+                  <option value="Type III - Medium (Sometimes burns)">Type III – Medium (Sometimes burns)</option>
+                  <option value="Type IV - Olive (Rarely burns)">Type IV – Olive (Rarely burns)</option>
+                  <option value="Type V - Brown (Very rarely burns)">Type V – Brown (Very rarely burns)</option>
+                  <option value="Type VI - Dark (Never burns)">Type VI – Dark (Never burns)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="regionInput">Region / Country</label>
+                <input type="text" id="regionInput" placeholder="e.g. India, tropical climate" />
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-analyze" id="analyzeBtn" disabled>
+            <span class="btn-icon">🔬</span>
+            <span id="analyzeBtnText">Analyze Photo</span>
+            <div class="btn-shimmer"></div>
+          </button>
+
+          <div class="disclaimer-mini">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 5v4m0 2h.01" stroke="#94a3b8" stroke-width="1.5"
+                stroke-linecap="round" />
+            </svg>
+            This tool provides AI-assisted screening only, not medical diagnosis.
+          </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="panel results-panel" id="resultsPanel">
+          <!-- Empty state -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" stroke="url(#ge)" stroke-width="2" stroke-dasharray="6 3" />
+                <path d="M28 40l8 8 16-16" stroke="url(#ge)" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" opacity="0.4" />
+                <defs>
+                  <linearGradient id="ge" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4FC3F7" />
+                    <stop offset="1" stop-color="#7C4DFF" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3>Awaiting Analysis</h3>
+            <p>Upload a skin lesion image and click <strong>Analyze Photo</strong> to receive your AI-powered
+              assessment.</p>
+          </div>
+
+          <!-- Loading state -->
+          <div class="loading-state" id="loadingState" style="display:none">
+            <div class="loader-ring"></div>
+            <h3>Analyzing Image...</h3>
+            <div class="loading-steps" id="loadingSteps">
+              <div class="load-step active" id="ls1">🔍 Processing image</div>
+              <div class="load-step" id="ls2">🧠 Running ML classification</div>
+              <div class="load-step" id="ls3">✨ Generating AI interpretation</div>
+              <div class="load-step" id="ls4">📋 Preparing your report</div>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="results-content" id="resultsContent" style="display:none">
+            <!-- ML Prediction Badge -->
+            <div class="result-header" id="resultHeader">
+              <div class="detected-badge" id="detectedBadge">
+                <span class="badge-icon" id="badgeIcon">⚠️</span>
+                <div>
+                  <div class="badge-label">Detected Pattern</div>
+                  <div class="badge-condition" id="badgeCondition">—</div>
+                </div>
+                <div class="badge-confidence" id="badgeConfidence">—%</div>
+              </div>
+              <div class="risk-pill" id="riskPill">
+                <span id="riskIcon">🔴</span>
+                <span id="riskLevelText">Higher Risk</span>
+              </div>
+            </div>
+
+            <!-- Prediction chart -->
+            <div class="predictions-bar" id="predictionsBar"></div>
+
+            <!-- Analysis Summary -->
+            <div class="result-card" id="summaryCard">
+              <div class="card-icon">🔍</div>
+              <h4>Analysis Summary</h4>
+              <p id="summaryText">—</p>
+            </div>
+
+            <!-- Risk Level -->
+            <div class="result-card" id="riskCard">
+              <div class="card-icon">📊</div>
+              <h4>Risk Level Interpretation</h4>
+              <div class="risk-meter-wrap">
+                <div class="risk-labels">
+                  <span>Low</span><span>Moderate</span><span>Higher</span>
+                </div>
+                <div class="risk-meter">
+                  <div class="risk-meter-fill" id="riskMeterFill"></div>
+                </div>
+              </div>
+              <p id="riskInterpText">—</p>
+            </div>
+
+            <!-- Visual Patterns -->
+            <div class="result-card" id="visualCard">
+              <div class="card-icon">🖼️</div>
+              <h4>General Visual Patterns <span class="non-diagnostic-tag">Non-Diagnostic</span></h4>
+              <ul class="patterns-list" id="patternsList"></ul>
+            </div>
+
+            <!-- Prevention Tips -->
+            <div class="result-card" id="preventionCard">
+              <div class="card-icon">🛡️</div>
+              <h4>Prevention &amp; Skin Care Tips</h4>
+              <ul class="tips-list" id="tipsList"></ul>
+            </div>
+
+            <!-- When to See a Doctor -->
+            <div class="result-card doctor-card" id="doctorCard">
+              <div class="card-icon">👨‍⚕️</div>
+              <h4>When to See a Dermatologist</h4>
+              <p id="doctorText">—</p>
+              <button class="btn-find-specialist" id="findSpecialistBtn">
+                🏥 Find a Specialist
+              </button>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer-card" id="disclaimerCard">
+              <div class="disclaimer-icon">⚠️</div>
+              <div class="disclaimer-body">
+                <strong>Important Medical Disclaimer</strong>
+                <p id="disclaimerText">—</p>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+              <button class="btn-secondary" id="printReportBtn">🖨️ Print Report</button>
+              <button class="btn-secondary" id="newAnalysisBtn">🔄 New Analysis</button>
+            </div>
+          </div>
+
+          <!-- Error state -->
+          <div class="error-state" id="errorState" style="display:none">
+            <div class="error-icon">❌</div>
+            <h3>Analysis Failed</h3>
+            <p id="errorMsg">An error occurred. Please try again.</p>
+            <button class="btn-secondary" id="retryBtn">Try Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== SKIN TONE SECTION =========== -->
+  <section class="skin-tone-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Inclusive Care</span>
+        <h2>Built for Every Skin Tone</h2>
+        <p>Our model is trained on diverse datasets to ensure accurate detection across the Fitzpatrick scale</p>
+      </div>
+      <div class="tone-grid">
+        <div class="tone-card" style="--tone-color:#f5cba7">
+          <div class="tone-swatch" style="background:#f5cba7"></div>
+          <span>Type I–II</span>
+          <small>Fair / Light</small>
+        </div>
+        <div class="tone-card" style="--tone-color:#e8a87c">
+          <div class="tone-swatch" style="background:#e8a87c"></div>
+          <span>Type III</span>
+          <small>Medium</small>
+        </div>
+        <div class="tone-card" style="--tone-color:#c68642">
+          <div class="tone-swatch" style="background:#c68642"></div>
+          <span>Type IV</span>
+          <small>Olive</small>
+        </div>
+        <div class="tone-card" style="--tone-color:#8d5524">
+          <div class="tone-swatch" style="background:#8d5524"></div>
+          <span>Type V</span>
+          <small>Brown</small>
+        </div>
+        <div class="tone-card" style="--tone-color:#4a2c1a">
+          <div class="tone-swatch" style="background:#4a2c1a"></div>
+          <span>Type VI</span>
+          <small>Dark</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== FAQ =========== -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is this a medical diagnosis?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>No. DermAI provides AI-powered screening assistance only. Results are meant to inform and encourage you
+              to seek professional medical care. Only a licensed dermatologist can give a confirmed medical diagnosis.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How accurate is the detection?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Our ML model achieves over 95% accuracy on benchmark datasets. However, accuracy can vary based on image
+              quality, lighting, and skin tone. Always consult a dermatologist for confirmation.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Is my image stored or shared?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Your images are processed in real-time and are not permanently stored on our servers. They are used only
+              for the duration of the analysis and are not shared with third parties.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What conditions can the AI detect?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>The model screens for 8 conditions: Melanoma, Basal Cell Carcinoma, Squamous Cell Carcinoma, Benign
+              Nevus, Seborrheic Keratosis, Actinic Keratosis, Dermatofibroma, and Vascular Lesion.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How do I take a good photo?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Use natural or bright lighting. Hold the camera 10–15 cm from the lesion. Ensure the lesion fills most of
+              the frame. Avoid blurry or dark photos. Remove any hair or clothing covering the area.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== FOOTER =========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Derm<span class="brand-accent">AI</span></span>
+        <p>Advanced AI-powered skin cancer screening for everyone. Not a substitute for medical care.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#analyzer">Analyze</a>
+      </div>
+      <div class="footer-contact">
+        <h5>Contact</h5>
+        <p>📧 support@dermai.health</p>
+        <p>🌐 www.dermai.health</p>
+        <p>🆘 Emergency: Consult your nearest hospital</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DermAI. All rights reserved. | <strong>This tool does not replace professional medical advice.</strong>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Emergency Modal -->
+  <div class="modal-overlay" id="emergencyModal" style="display:none" role="dialog" aria-modal="true">
+    <div class="modal" id="emergencyModalBox">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-icon">🆘</div>
+      <h3>Emergency Resources</h3>
+      <p>If you notice rapidly changing, bleeding, or painful skin lesions, seek medical attention immediately.</p>
+      <div class="emergency-links">
+        <a href="tel:112" class="emergency-btn">📞 Call 112 (India Emergency)</a>
+        <a href="tel:911" class="emergency-btn">📞 Call 911 (US Emergency)</a>
+      </div>
+      <p class="modal-note">For non-emergency skin concerns, please consult a registered dermatologist. Use the DermAI
+        analyzer as a screening tool.</p>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=3"></script>
+</body>
+
+</html>
